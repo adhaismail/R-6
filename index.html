@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RTWT — Red Tag &amp; White Tag Tracking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon">🔧</div>
+          <div>
+            <div class="brand-title">RTWT</div>
+            <div class="brand-sub">Red Tag &amp; White Tag Tracking System</div>
+          </div>
+        </div>
+        <div class="clock">
+          <div class="clock-date" id="clockDate">-</div>
+          <div class="clock-time" id="clockTime">-</div>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabnav">
+      <div class="tabnav-inner">
+        <button type="button" class="tab-tile tile-blue active" data-tab="formBaru">
+          <span class="tile-icon">📝</span>
+          <span class="tile-label">Formulir Baru</span>
+        </button>
+        <button type="button" class="tab-tile tile-amber" data-tab="formOpen">
+          <span class="tile-icon">⏳</span>
+          <span class="tile-label">Formulir Open</span>
+        </button>
+        <button type="button" class="tab-tile tile-teal" data-tab="riwayatFormulir">
+          <span class="tile-icon">🗂️</span>
+          <span class="tile-label">Riwayat Formulir</span>
+        </button>
+        <button type="button" class="tab-tile tile-purple" data-tab="dashboard">
+          <span class="tile-icon">📊</span>
+          <span class="tile-label">Dashboard</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="content">
+
+      <!-- ================= FORM BARU ================= -->
+      <section id="formBaru" class="panel active">
+        <form id="newForm" class="form-card" novalidate>
+
+          <div class="section-title st-blue"><span class="section-icon">📋</span>Informasi Umum<span class="section-step">1/5</span></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Tanggal<span class="req">*</span></label>
+              <input type="datetime-local" id="tanggal" required>
+            </div>
+            <div class="field">
+              <label>Bulan<span class="req">*</span></label>
+              <select id="bulan" required>
+                <option value="" disabled selected>Pilih bulan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Week<span class="req">*</span></label>
+              <select id="week" required>
+                <option value="" disabled selected>Pilih week</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Mesin<span class="req">*</span></label>
+              <select id="mesin" required>
+                <option value="" disabled selected>Pilih mesin</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Nama Operator<span class="req">*</span></label>
+              <input type="text" id="namaOperator" placeholder="Nama operator" required>
+            </div>
+            <div class="field">
+              <label>Jenis Tag<span class="req">*</span></label>
+              <select id="jenisTag" required>
+                <option value="" disabled selected>Pilih jenis tag</option>
+                <option value="WHITE TAG">WHITE TAG</option>
+                <option value="RED TAG">RED TAG</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Klasifikasi<span class="req">*</span></label>
+              <select id="klasifikasi" required>
+                <option value="" disabled selected>Pilih klasifikasi</option>
+                <option value="Abnormal">Abnormal</option>
+                <option value="HTR">HTR</option>
+                <option value="SOC">SOC</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-title st-teal"><span class="section-icon">🔍</span>Detail Temuan<span class="section-step">2/5</span></div>
+          <div class="form-grid">
+            <div class="field full">
+              <label>Temuan<span class="req">*</span></label>
+              <textarea id="temuan" placeholder="Jelaskan temuan..." required></textarea>
+            </div>
+          </div>
+
+          <div class="section-title st-purple"><span class="section-icon">🔗</span>Korelasi<span class="section-step">3/5</span></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Korelasi Terhadap Produktivitas?<span class="req">*</span></label>
+              <div class="toggle-group" data-group="korelasiProduktivitas">
+                <button type="button" class="toggle-btn yes" data-value="Ya">Ya</button>
+                <button type="button" class="toggle-btn no" data-value="Tidak">Tidak</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Korelasi Terhadap HSE?<span class="req">*</span></label>
+              <div class="toggle-group" data-group="korelasiHSE">
+                <button type="button" class="toggle-btn yes" data-value="Ya">Ya</button>
+                <button type="button" class="toggle-btn no" data-value="Tidak">Tidak</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Korelasi Terhadap 5R?<span class="req">*</span></label>
+              <div class="toggle-group" data-group="korelasi5R">
+                <button type="button" class="toggle-btn yes" data-value="Ya">Ya</button>
+                <button type="button" class="toggle-btn no" data-value="Tidak">Tidak</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title st-amber"><span class="section-icon">📷</span>Dokumentasi<span class="section-step">4/5</span></div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Dokumentasi Sebelum</label>
+              <label class="upload-box" for="fotoSebelum">
+                <span class="upload-icon">📷</span>
+                <span class="upload-text">Tambah Gambar</span>
+                <input type="file" id="fotoSebelum" accept="image/*" multiple>
+              </label>
+              <div class="preview-row" id="previewSebelum"></div>
+            </div>
+            <div class="field">
+              <label>Dokumentasi Sesudah</label>
+              <label class="upload-box" for="fotoSesudah">
+                <span class="upload-icon">📷</span>
+                <span class="upload-text">Tambah Gambar</span>
+                <input type="file" id="fotoSesudah" accept="image/*" multiple>
+              </label>
+              <div class="preview-row" id="previewSesudah"></div>
+            </div>
+          </div>
+
+          <div class="section-title st-green"><span class="section-icon">✅</span>Tindak Lanjut<span class="section-step">5/5</span></div>
+          <div class="form-grid">
+            <div class="field full">
+              <label>Penanggulangan</label>
+              <textarea id="penanggulangan" placeholder="Tindakan penanggulangan..."></textarea>
+            </div>
+            <div class="field">
+              <label>No. WR</label>
+              <input type="text" id="noWR" inputmode="numeric" placeholder="Contoh: 123456">
+            </div>
+            <div class="field">
+              <label>Tanggal Perbaikan</label>
+              <input type="datetime-local" id="tanggalPerbaikan">
+            </div>
+            <div class="field">
+              <label>Status<span class="req">*</span></label>
+              <select id="status" required>
+                <option value="" disabled selected>Pilih status</option>
+                <option value="Done">Done</option>
+                <option value="Open">Open</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary block" id="submitBtn">📨 Kirim Laporan</button>
+        </form>
+      </section>
+
+      <!-- ================= FORM OPEN ================= -->
+      <section id="formOpen" class="panel">
+        <div class="panel-accent amber"></div>
+        <div class="list-toolbar">
+          <h3><span class="section-icon" style="background:var(--amber-tint)">🗂️</span>Daftar Formulir Berstatus Open</h3>
+          <button type="button" class="btn-secondary" id="refreshOpenBtn">🔄 Refresh</button>
+        </div>
+        <div id="openListContainer">
+          <div class="loading">⏳ Memuat data...</div>
+        </div>
+      </section>
+
+      <!-- ================= RIWAYAT FORMULIR ================= -->
+      <section id="riwayatFormulir" class="panel">
+        <div class="panel-accent teal"></div>
+        <div class="list-toolbar">
+          <h3><span class="section-icon" style="background:var(--teal-tint)">🗂️</span>Riwayat Semua Formulir</h3>
+          <button type="button" class="btn-secondary" id="refreshRiwayatBtn">🔄 Refresh</button>
+        </div>
+        <div id="riwayatListContainer">
+          <div class="loading">⏳ Memuat data...</div>
+        </div>
+      </section>
+
+      <!-- ================= DASHBOARD ================= -->
+      <section id="dashboard" class="panel">
+        <div class="panel-accent purple"></div>
+
+        <div class="dash-cards">
+          <div class="dash-card card-teal">
+            <div class="dash-card-icon">📥</div>
+            <div class="dash-card-info">
+              <div class="dash-card-label">Formulir Masuk</div>
+              <div class="dash-card-value" id="cardTotalMasuk">0</div>
+            </div>
+          </div>
+          <div class="dash-card card-green">
+            <div class="dash-card-icon">✅</div>
+            <div class="dash-card-info">
+              <div class="dash-card-label">Formulir Done</div>
+              <div class="dash-card-value" id="cardTotalDone">0</div>
+            </div>
+          </div>
+          <div class="dash-card card-amber">
+            <div class="dash-card-icon">⏳</div>
+            <div class="dash-card-info">
+              <div class="dash-card-label">Formulir Open</div>
+              <div class="dash-card-value" id="cardTotalOpen">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-cards">
+          <div class="dash-card card-red">
+            <div class="dash-card-icon">🔴</div>
+            <div class="dash-card-info">
+              <div class="dash-card-label">Red Tag &middot; SOC</div>
+              <div class="dash-card-value" id="cardRedSOC">0</div>
+            </div>
+          </div>
+          <div class="dash-card card-red">
+            <div class="dash-card-icon">🔴</div>
+            <div class="dash-card-info">
+              <div class="dash-card-label">Red Tag &middot; Abnormal</div>
+              <div class="dash-card-value" id="cardRedAbnormal">0</div>
+            </div>
+          </div>
+          <div class="dash-card card-red">
+            <div class="dash-card-icon">🔴</div>
+            <div class="dash-card-info">
+              <div class="dash-card-label">Red Tag &middot; HTR</div>
+              <div class="dash-card-value" id="cardRedHTR">0</div>
+            </div>
+          </div>
+          <div class="dash-card card-white">
+            <div class="dash-card-icon">⚪</div>
+            <div class="dash-card-info">
+              <div class="dash-card-label">White Tag &middot; SOC</div>
+              <div class="dash-card-value" id="cardWhiteSOC">0</div>
+            </div>
+          </div>
+          <div class="dash-card card-white">
+            <div class="dash-card-icon">⚪</div>
+            <div class="dash-card-info">
+              <div class="dash-card-label">White Tag &middot; Abnormal</div>
+              <div class="dash-card-value" id="cardWhiteAbnormal">0</div>
+            </div>
+          </div>
+          <div class="dash-card card-white">
+            <div class="dash-card-icon">⚪</div>
+            <div class="dash-card-info">
+              <div class="dash-card-label">White Tag &middot; HTR</div>
+              <div class="dash-card-value" id="cardWhiteHTR">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-filters">
+          <div class="dash-search">
+            <span class="dash-search-icon">🔎</span>
+            <input type="text" id="dashSearch" placeholder="Cari mesin, operator, atau temuan...">
+          </div>
+          <div class="dash-filter-row">
+            <select id="dashMesin">
+              <option value="">Semua Mesin</option>
+            </select>
+            <select id="dashBulan">
+              <option value="">Semua Bulan</option>
+            </select>
+            <select id="dashWeek">
+              <option value="">Semua Week</option>
+            </select>
+            <select id="dashTahun">
+              <option value="">Semua Tahun</option>
+            </select>
+            <button type="button" class="btn-secondary" id="dashResetBtn">↺ Reset</button>
+            <button type="button" class="btn-download" id="dashDownloadPdfBtn">📄 Unduh PDF</button>
+          </div>
+        </div>
+
+        <div class="dash-chart-card">
+          <div class="dash-chart-toolbar">
+            <h3><span class="section-icon" style="background:var(--purple-tint)">📈</span>Tren Red Tag &amp; White Tag</h3>
+            <div class="period-toggle" data-group="chartPeriod">
+              <button type="button" class="period-btn active" data-value="week">Per Week</button>
+              <button type="button" class="period-btn" data-value="bulan">Per Bulan</button>
+              <button type="button" class="period-btn" data-value="tahun">Per Tahun</button>
+            </div>
+          </div>
+          <div class="dash-chart-wrap">
+            <canvas id="dashChart"></canvas>
+          </div>
+        </div>
+
+        <div class="list-toolbar">
+          <h3><span class="section-icon" style="background:var(--purple-tint)">🗂️</span>Data Terfilter</h3>
+          <button type="button" class="btn-secondary" id="refreshDashboardBtn">🔄 Refresh</button>
+        </div>
+        <div id="dashListContainer">
+          <div class="loading">⏳ Memuat data...</div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- ================= EDIT MODAL ================= -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <h3>✏️ Edit Tindak Lanjut</h3>
+      <input type="hidden" id="editRowIndex">
+      <div class="modal-field">
+        <label>Penanggulangan<span class="req">*</span></label>
+        <textarea id="editPenanggulangan" required></textarea>
+      </div>
+      <div class="modal-field">
+        <label>No. WR<span class="req">*</span></label>
+        <input type="text" id="editNoWR" inputmode="numeric" required>
+      </div>
+      <div class="modal-field">
+        <label>Tanggal Perbaikan<span class="req">*</span></label>
+        <input type="datetime-local" id="editTanggalPerbaikan" required>
+      </div>
+      <div class="modal-field">
+        <label>Status<span class="req">*</span></label>
+        <select id="editStatus" required>
+          <option value="Done">Done</option>
+          <option value="Open">Open</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="cancelEditBtn">Batal</button>
+        <button type="button" class="btn-primary btn-amber" id="saveEditBtn">💾 Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PHOTO MODAL ================= -->
+  <div class="modal-overlay" id="photoModal">
+    <div class="modal photo-modal">
+      <h3 id="photoModalTitle">📷 Dokumentasi</h3>
+      <div id="photoModalBody">
+        <div class="loading">⏳ Memuat foto...</div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="closePhotoModalBtn">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= LIGHTBOX (perbesar foto) ================= -->
+  <div class="lightbox-overlay" id="lightboxOverlay">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn">✕</button>
+    <img id="lightboxImg" src="" alt="Dokumentasi">
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
